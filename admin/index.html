@@ -4,10 +4,395 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Admin | Wedmanthra</title>
-<link rel="cms-config-url" href="config.yml" type="text/yaml">
+<title>Shop admin | Wedmanthra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120e0b' stroke='%23c9a45c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120e0b;--bg2:#1a1410;--card:#211a14;--ivory:#f1e8d6;--muted:#a8998a;--gold:#c9a45c;--gold-l:#e2c587;--wine:#6d1a26;--line:rgba(201,164,92,.22);
+  --serif:"Bodoni Moda",Didot,Georgia,serif;--caps:"Cinzel",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ivory);font:400 15px/1.6 var(--sans);min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;font:700 14px var(--sans);letter-spacing:.02em;background:var(--gold);color:#1a1209;border:1px solid var(--gold)}
+.btn:hover{background:var(--gold-l)}
+.btn.line{background:none;color:var(--ivory);border-color:var(--line)}
+.btn.line:hover{border-color:var(--gold)}
+.btn.danger{background:none;color:#e7a3a3;border-color:rgba(231,163,163,.35)}
+.btn:disabled{opacity:.45;cursor:default}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 11px var(--caps);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+h1,h2{font-weight:400;font-family:var(--serif);line-height:1.1}
+h1 em,h2 em{color:var(--gold-l)}
+.mark{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:600 16px var(--caps);color:var(--gold);flex:none}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(18,14,11,.96);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.bar-t{display:flex;flex-direction:column;line-height:1.2}
+.bar-t b{font:600 15px var(--caps);letter-spacing:.14em;color:var(--gold-l)}
+.bar-t small{font-size:12px;color:var(--muted)}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.status{font-size:13px;color:var(--muted)}
+.status.dirty{color:var(--gold-l)}
+.status.dirty::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+.link{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ivory)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(440px,100%);background:var(--bg2);border:1px solid var(--line);padding:48px 40px;text-align:center;display:grid;gap:18px;justify-items:center}
+.login-card h1{font-size:40px}
+.login-card p{color:var(--muted);font-size:14.5px}
+.msg{font-size:14px;padding:12px 14px;border:1px solid rgba(231,163,163,.35);color:#f0c4c4;background:rgba(109,26,38,.25);text-align:left;width:100%}
+
+/* main */
+main{padding:44px 0 120px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(34px,5vw,52px);margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.tab{padding:12px 4px;margin-right:18px;font:500 15px var(--sans);color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ivory);border-color:var(--gold)}
+.tab span{font-size:12px;color:var(--muted);margin-left:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left}
+.card.drag{opacity:.4}
+.card.over{border-color:var(--gold)}
+.card .ph{aspect-ratio:4/5;background:var(--bg2);overflow:hidden;cursor:pointer;position:relative}
+.ph img,.ph .sprite{width:100%;height:100%;object-fit:cover;display:block}
+.card .tx{padding:14px 16px 6px;cursor:pointer}
+.card .tx b{display:block;font:400 21px/1.2 var(--serif)}
+.card .tx small{color:var(--muted);font-size:13px}
+.card .ft{display:flex;align-items:center;gap:6px;padding:8px 10px 12px 16px;margin-top:auto}
+.card .ft .n{font:600 10.5px var(--caps);letter-spacing:.2em;color:var(--gold);margin-right:auto}
+.mv{width:32px;height:32px;border:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;place-items:center}
+.mv:hover{color:var(--ivory);border-color:var(--gold)}
+.mv:disabled{opacity:.3;cursor:default}
+.add{border:1px dashed rgba(201,164,92,.45);background:none;min-height:260px;display:grid;place-items:center;align-content:center;gap:10px;color:var(--gold-l);font:500 15px var(--sans)}
+.add i{font:300 38px/1 var(--serif);font-style:normal}
+.add:hover{background:rgba(201,164,92,.06)}
+.empty-ph{width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:13px}
+
+/* form */
+.field{display:grid;gap:7px}
+.field label{font:600 12.5px var(--sans);color:var(--gold-l);letter-spacing:.02em}
+.field input,.field textarea,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);padding:12px 14px;font-size:15px;color:var(--ivory)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field textarea{min-height:84px;resize:vertical}
+.field .hint{font-size:12.5px;color:var(--muted)}
+.form{display:grid;gap:20px;max-width:720px;margin-bottom:44px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-bottom:18px}
+.back:hover{color:var(--ivory)}
+.sec{font:400 28px var(--serif);margin:8px 0 18px}
+
+/* photos in the outfit editor */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.pt{position:relative;aspect-ratio:4/5;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.pt img,.pt .sprite{width:100%;height:100%;object-fit:cover;display:block}
+.pt .cover{position:absolute;left:6px;top:6px;font:700 10px var(--caps);letter-spacing:.16em;background:var(--gold);color:#1a1209;padding:3px 7px}
+.pt .tools{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:6px;background:linear-gradient(transparent,rgba(18,14,11,.9))}
+.pt .tools button{width:28px;height:28px;background:rgba(18,14,11,.85);border:1px solid var(--line);color:var(--ivory);font-size:13px}
+.pt .tools button:disabled{opacity:.3}
+.pt.drag{opacity:.4}.pt.over{border-color:var(--gold)}
+.drop{aspect-ratio:4/5;border:1px dashed rgba(201,164,92,.45);display:grid;place-items:center;align-content:center;gap:6px;color:var(--gold-l);font-size:13px;text-align:center;padding:10px;cursor:pointer}
+.drop.over,.drop:hover{background:rgba(201,164,92,.06)}
+.drop i{font:300 30px/1 var(--serif);font-style:normal}
+
+dialog{margin:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ivory);border:1px solid var(--line);padding:0}
+dialog::backdrop{background:rgba(8,6,4,.75)}
+.dl-h{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--line)}
+.dl-h h3{font:400 26px var(--serif)}
+.dl-b{padding:24px 26px;display:grid;gap:20px}
+.dl-f{display:flex;gap:10px;justify-content:space-between;padding:18px 26px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+.x{width:38px;height:38px;border:1px solid var(--line);font-size:18px;color:var(--muted)}
+
+/* ornaments collage, same as the site */
+.sprite{background:url(../images/ornaments-collage.png) no-repeat var(--card);background-size:240% 360%;
+  background-position:calc((var(--x)*1.2 + .1)/1.4*100%) calc((var(--y)*1.2 + .1)/2.6*100%)}
+
+/* loading */
+.sk{background:linear-gradient(90deg,var(--card) 0%,#2a2119 50%,var(--card) 100%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.sk-card{height:330px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;background:var(--bg2);border:1px solid var(--gold);padding:14px 20px;font-size:14px;max-width:calc(100vw - 32px)}
+.toast.err{border-color:rgba(231,163,163,.6);color:#f0c4c4}
+
+@media (max-width:640px){
+  .bar .wrap{height:64px;gap:10px}.bar-t,.hide-s{display:none}.bar-r{gap:14px}.status{font-size:12px;white-space:nowrap}
+  .btn{padding:11px 16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card .tx b{font-size:17px}.add{min-height:200px}
+  .dl-b,.dl-h,.dl-f{padding-left:16px;padding-right:16px}
+}
+</style>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+
+<section class="login" id="login" hidden>
+  <div class="login-card">
+    <span class="mark">WM</span>
+    <span class="eyebrow">Wedmanthra</span>
+    <h1>Shop <em>admin</em></h1>
+    <p>Add collections, outfits and photos. Changes go live on the website about a minute after you publish.</p>
+    <div class="msg" id="loginMsg" hidden></div>
+    <button class="btn" id="loginBtn" type="button">Log in with GitHub</button>
+    <a class="link" href="../">Back to the website</a>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="bar"><div class="wrap">
+    <span class="mark">WM</span>
+    <span class="bar-t"><b>Shop admin</b><small id="who"></small></span>
+    <div class="bar-r">
+      <span class="status" id="status">All changes are live</span>
+      <a class="link hide-s" href="../" target="_blank" rel="noopener">View site</a>
+      <button class="link" id="logout" type="button">Log out</button>
+      <button class="btn" id="publish" type="button" disabled>Publish</button>
+    </div>
+  </div></header>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <div class="dl-h"><h3 id="dlgTitle">Outfit</h3><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="dl-b">
+      <div class="field"><label for="oName">Name</label><input id="oName" required placeholder="For example: Ivory sherwani"></div>
+      <div class="field"><label for="oSub">Details</label><input id="oSub" placeholder="One short line, for example: With turban and stole"></div>
+      <div class="field"><label>Photos</label><span class="hint">The first photo is the cover. Drag to reorder, or use the arrows.</span>
+        <div class="photos" id="oPhotos"></div></div>
+    </div>
+    <div class="dl-f"><button class="btn danger" type="button" id="oDelete">Delete outfit</button><span><button class="btn line" type="button" data-close>Cancel</button> <button class="btn" value="ok" id="oSave">Done</button></span></div>
+  </form>
+</dialog>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script>
+(function(){
+var REPO='faisaln-source/wedmanthra-demo',BRANCH='main',FILE='data/catalog.json';
+var AUTH='https://wedmanthra-auth.makewisedigitalsolution.workers.dev';
+var GROUPS=[['groom','Groom'],['bride','Bride'],['friends','Friends'],['cars','Wedding cars'],['ornaments','Ornaments']];
+var token=sessionStorage.getItem('gh_token'),cat=null,fileSha=null,dirty=false,group='groom';
+var local={};   // path -> object URL for photos added this session
+var pending={}; // path -> Blob, not yet published
+var $=function(id){return document.getElementById(id)};
+
+// ---------- GitHub ----------
+function api(path,opt){opt=opt||{};
+  return fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},
+    body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+    if(r.status===401){logout('Your login has expired. Please log in again.');throw new Error('401')}
+    return r.json().then(function(j){if(!r.ok)throw new Error(j.message||('GitHub error '+r.status));return j})})}
+function b64(bytes){var s='';for(var i=0;i<bytes.length;i+=32768)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(s)}
+function unb64(s){var bin=atob(s.replace(/\n/g,'')),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)}
+
+// ---------- login (same Worker and message format as before) ----------
+$('loginBtn').onclick=function(){
+  var w=window.open(AUTH+'/auth','gh_login','width=620,height=720');
+  if(!w){showLoginMsg('Your browser blocked the login window. Allow pop-ups for this site and try again.');return}
+};
+addEventListener('message',function(e){
+  if(e.origin!==AUTH||typeof e.data!=='string')return;
+  if(e.data==='authorizing:github'){e.source.postMessage('authorizing:github',e.origin);return}
+  var m=e.data.match(/^authorization:github:(success|error):(.*)$/s);if(!m)return;
+  var d=JSON.parse(m[2]);
+  if(m[1]==='success'){token=d.token;sessionStorage.setItem('gh_token',token);start()}
+  else showLoginMsg(d.message||'Login failed. Please try again.');
+});
+function showLoginMsg(t){var m=$('loginMsg');m.textContent=t;m.hidden=false}
+function logout(msg){
+  if(dirty&&!msg&&!confirm('You have changes that are not published. Log out and lose them?'))return;
+  sessionStorage.removeItem('gh_token');token=null;dirty=false;$('app').hidden=true;$('login').hidden=false;
+  if(msg)showLoginMsg(msg)}
+$('logout').onclick=function(){logout()};
+
+// ---------- load ----------
+function start(){
+  $('login').hidden=true;$('app').hidden=false;skeleton();
+  Promise.all([api('/repos/'+REPO),api('/user'),api('/repos/'+REPO+'/contents/'+FILE+'?ref='+BRANCH)]).then(function(r){
+    if(!r[0].permissions||!r[0].permissions.push){logout();showLoginMsg('The GitHub account "'+r[1].login+'" cannot edit this shop. Ask the owner to add you as a collaborator on the repository.');return}
+    $('who').textContent='Logged in as '+r[1].login;
+    fileSha=r[2].sha;cat=JSON.parse(unb64(r[2].content));
+    GROUPS.forEach(function(g){cat[g[0]]=cat[g[0]]||[]});
+    setDirty(false);home();
+  }).catch(function(e){if(e.message!=='401')toast('Could not load the catalogue: '+e.message,true)});
+}
+function skeleton(){var v=$('view');v.innerHTML='<div class="sk" style="height:52px;width:260px;margin-bottom:28px"></div><div class="grid"></div>';
+  for(var i=0;i<4;i++){var d=document.createElement('div');d.className='sk sk-card';v.lastChild.appendChild(d)}}
+
+// ---------- helpers ----------
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function photo(src,alt){
+  if(!src){return el('div','empty-ph','No photo yet')}
+  if(src.indexOf('sprite:')===0){var xy=src.slice(7).split(','),s=el('div','sprite');s.style.setProperty('--x',xy[0]);s.style.setProperty('--y',xy[1]);s.setAttribute('role','img');s.setAttribute('aria-label',alt||'');return s}
+  var i=new Image();i.alt=alt||'';i.loading='lazy';i.src=local[src]||(/^https?:/.test(src)?src:'../'+src);return i}
+function setDirty(d){dirty=d;var s=$('status');s.textContent=d?'Unpublished changes':'All changes are live';s.classList.toggle('dirty',d);$('publish').disabled=!d}
+function changed(){setDirty(true)}
+function move(arr,from,to){if(to<0||to>=arr.length)return;arr.splice(to,0,arr.splice(from,1)[0]);changed()}
+function toast(t,err){var d=el('div','toast'+(err?' err':''),t);document.body.appendChild(d);setTimeout(function(){d.remove()},err?7000:3500)}
+function pieces(n){return n+(n===1?' piece':' pieces')}
+// drag to reorder inside one grid (mouse); arrow buttons cover touch screens
+function sortable(node,arr,i,redraw,cls){
+  node.draggable=true;
+  node.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(i));node.classList.add('drag')});
+  node.addEventListener('dragend',function(){node.classList.remove('drag')});
+  node.addEventListener('dragover',function(e){if(e.dataTransfer.types.indexOf('Files')<0){e.preventDefault();node.classList.add('over')}});
+  node.addEventListener('dragleave',function(){node.classList.remove('over')});
+  node.addEventListener('drop',function(e){var f=e.dataTransfer.getData('text/plain');node.classList.remove('over');if(f==='')return;e.preventDefault();move(arr,+f,i);redraw()});
+}
+function moveBtns(arr,i,redraw,labelPrev,labelNext){
+  var a=el('button','mv','←'),b=el('button','mv','→');a.type=b.type='button';a.title=labelPrev;b.title=labelNext;
+  a.setAttribute('aria-label',labelPrev);b.setAttribute('aria-label',labelNext);
+  a.disabled=i===0;b.disabled=i===arr.length-1;
+  a.onclick=function(e){e.stopPropagation();move(arr,i,i-1);redraw()};b.onclick=function(e){e.stopPropagation();move(arr,i,i+1);redraw()};return [a,b]}
+
+// ---------- home: collections in a group ----------
+function home(){
+  var v=$('view');v.innerHTML='';scrollTo(0,0);
+  var h=el('div','head'),t=el('div');t.appendChild(el('span','eyebrow','Catalogue'));
+  var h2=el('h2');h2.innerHTML='Your <em>collections</em>';t.appendChild(h2);h.appendChild(t);v.appendChild(h);
+  var tabs=el('div','tabs');tabs.setAttribute('role','tablist');
+  GROUPS.forEach(function(g){var b=el('button','tab',g[1]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',g[0]===group);
+    b.appendChild(el('span',null,String(cat[g[0]].length)));b.onclick=function(){group=g[0];home()};tabs.appendChild(b)});
+  v.appendChild(tabs);
+  var list=cat[group],grid=el('div','grid');
+  list.forEach(function(sg,i){
+    var c=el('article','card'),ph=el('div','ph'),first=sg.items[0];
+    ph.appendChild(photo(first&&first.imgs[0],sg.seg));c.appendChild(ph);
+    var tx=el('div','tx');tx.appendChild(el('b',null,sg.seg||'Untitled collection'));tx.appendChild(el('small',null,sg.desc||''));c.appendChild(tx);
+    var ft=el('div','ft');ft.appendChild(el('span','n',pieces(sg.items.length)));
+    moveBtns(list,i,home,'Move earlier','Move later').forEach(function(b){ft.appendChild(b)});c.appendChild(ft);
+    ph.onclick=tx.onclick=function(){collection(i)};
+    sortable(c,list,i,home);grid.appendChild(c)});
+  var add=el('button','add');add.type='button';add.innerHTML='<i>+</i>New collection';
+  add.onclick=function(){list.push({seg:'',desc:'',items:[]});changed();collection(list.length-1,true)};
+  grid.appendChild(add);v.appendChild(grid);
+}
+
+// ---------- one collection ----------
+function collection(i,isNew){
+  var list=cat[group],sg=list[i],v=$('view'),gname=GROUPS.filter(function(g){return g[0]===group})[0][1];
+  v.innerHTML='';scrollTo(0,0);
+  var back=el('button','back','← All '+gname.toLowerCase()+' collections');back.type='button';
+  back.onclick=function(){if(!sg.seg.trim()&&!sg.items.length){list.splice(list.indexOf(sg),1)}home()};v.appendChild(back);
+  var h=el('div','head'),t=el('div');t.appendChild(el('span','eyebrow',gname));var h2=el('h2',null,sg.seg||'New collection');t.appendChild(h2);h.appendChild(t);
+  var del=el('button','btn danger','Delete collection');del.type='button';
+  del.onclick=function(){if(confirm('Delete the collection "'+(sg.seg||'Untitled')+'" and its '+pieces(sg.items.length)+'?')){list.splice(list.indexOf(sg),1);changed();home()}};
+  h.appendChild(del);v.appendChild(h);
+  var f=el('div','form');
+  f.appendChild(field('Collection name','text',sg.seg,'For example: Sherwanis',function(val){sg.seg=val;h2.textContent=val||'New collection'}));
+  f.appendChild(field('Short description','area',sg.desc||'','Shown under the name on the website. Optional.',function(val){sg.desc=val}));
+  v.appendChild(f);
+  v.appendChild(el('h3','sec','Outfits'));
+  var grid=el('div','grid');v.appendChild(grid);
+  function draw(){grid.innerHTML='';
+    sg.items.forEach(function(it,k){
+      var c=el('article','card'),ph=el('div','ph');ph.appendChild(photo(it.imgs[0],it.name));c.appendChild(ph);
+      var tx=el('div','tx');tx.appendChild(el('b',null,it.name||'Untitled'));tx.appendChild(el('small',null,it.sub||''));c.appendChild(tx);
+      var ft=el('div','ft');ft.appendChild(el('span','n',it.imgs.length+(it.imgs.length===1?' photo':' photos')));
+      moveBtns(sg.items,k,draw,'Move earlier','Move later').forEach(function(b){ft.appendChild(b)});c.appendChild(ft);
+      ph.onclick=tx.onclick=function(){outfit(sg,k,draw)};
+      sortable(c,sg.items,k,draw);grid.appendChild(c)});
+    var add=el('button','add');add.type='button';add.innerHTML='<i>+</i>Add outfit';
+    add.onclick=function(){outfit(sg,-1,draw)};grid.appendChild(add)}
+  draw();
+  if(isNew)f.querySelector('input').focus();
+}
+function field(label,type,val,hint,set){
+  var d=el('div','field'),id='f'+Math.random().toString(36).slice(2),l=el('label',null,label);l.htmlFor=id;
+  var i=type==='area'?el('textarea'):el('input');i.id=id;i.value=val||'';if(type!=='area')i.placeholder=hint;
+  i.oninput=function(){set(i.value.trim());changed()};d.appendChild(l);d.appendChild(i);if(type==='area')d.appendChild(el('span','hint',hint));return d}
+
+// ---------- outfit editor ----------
+var edit=null; // {sg,k,imgs,redraw}
+function outfit(sg,k,redraw){
+  var it=k<0?{name:'',sub:'',imgs:[]}:sg.items[k];
+  edit={sg:sg,k:k,it:it,imgs:it.imgs.slice(),redraw:redraw};
+  $('dlgTitle').textContent=k<0?'New outfit':'Edit outfit';$('oName').value=it.name;$('oSub').value=it.sub||'';
+  $('oDelete').hidden=k<0;drawPhotos();$('dlg').showModal();$('oName').focus()}
+function drawPhotos(){
+  var box=$('oPhotos'),imgs=edit.imgs;box.innerHTML='';
+  imgs.forEach(function(src,i){
+    var p=el('div','pt');p.appendChild(photo(src,''));if(i===0)p.appendChild(el('span','cover','Cover'));
+    var tl=el('div','tools'),l=el('button',null,'←'),x=el('button',null,'×'),r=el('button',null,'→');
+    [l,x,r].forEach(function(b){b.type='button'});l.title='Move earlier';r.title='Move later';x.title='Remove photo';
+    l.setAttribute('aria-label','Move photo earlier');r.setAttribute('aria-label','Move photo later');x.setAttribute('aria-label','Remove photo');
+    l.disabled=i===0;r.disabled=i===imgs.length-1;
+    l.onclick=function(){mv(i,i-1)};r.onclick=function(){mv(i,i+1)};x.onclick=function(){imgs.splice(i,1);drawPhotos()};
+    tl.appendChild(l);tl.appendChild(x);tl.appendChild(r);p.appendChild(tl);
+    p.draggable=true;
+    p.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',String(i));p.classList.add('drag')});
+    p.addEventListener('dragend',function(){p.classList.remove('drag')});
+    p.addEventListener('dragover',function(e){if(e.dataTransfer.types.indexOf('Files')<0){e.preventDefault();p.classList.add('over')}});
+    p.addEventListener('dragleave',function(){p.classList.remove('over')});
+    p.addEventListener('drop',function(e){p.classList.remove('over');var f=e.dataTransfer.getData('text/plain');if(f==='')return;e.preventDefault();mv(+f,i)});
+    box.appendChild(p)});
+  var d=el('div','drop');d.tabIndex=0;d.setAttribute('role','button');d.innerHTML='<i>+</i><span>Add photos</span><span class="hint">or drop them here</span>';
+  d.onclick=function(){$('file').click()};d.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+  d.addEventListener('dragover',function(e){e.preventDefault();d.classList.add('over')});
+  d.addEventListener('dragleave',function(){d.classList.remove('over')});
+  d.addEventListener('drop',function(e){e.preventDefault();d.classList.remove('over');addFiles(e.dataTransfer.files)});
+  box.appendChild(d);
+  function mv(a,b){if(b<0||b>=imgs.length)return;imgs.splice(b,0,imgs.splice(a,1)[0]);drawPhotos()}
+}
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){$('dlg').close()}});
+$('file').onchange=function(){addFiles(this.files);this.value=''};
+function slug(s){return (s||'photo').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'photo'}
+function addFiles(files){
+  [].slice.call(files).filter(function(f){return /^image\//.test(f.type)}).forEach(function(f,n){
+    shrink(f).then(function(blob){
+      var path='images/uploads/'+slug($('oName').value)+'-'+Date.now().toString(36)+n+'.jpg';
+      local[path]=URL.createObjectURL(blob);pending[path]=blob;edit.imgs.push(path);drawPhotos();
+    }).catch(function(){toast('Could not read '+f.name+'. Try a JPG or PNG photo.',true)})})}
+// phone photos are large: resize to 1600px on the longest side before upload
+function shrink(file){
+  return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(bmp){
+    var s=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+    c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.82)})})}
+$('dlgForm').addEventListener('submit',function(e){
+  if(e.submitter&&e.submitter.value==='ok'){
+    var name=$('oName').value.trim();if(!name){e.preventDefault();$('oName').focus();toast('Give the outfit a name.',true);return}
+    if(!edit.imgs.length){e.preventDefault();toast('Add at least one photo.',true);return}
+    edit.it.name=name;edit.it.sub=$('oSub').value.trim();edit.it.imgs=edit.imgs;
+    if(edit.k<0)edit.sg.items.push(edit.it);changed();edit.redraw()}
+});
+$('oDelete').onclick=function(){if(confirm('Delete "'+edit.it.name+'"?')){edit.sg.items.splice(edit.k,1);changed();$('dlg').close();edit.redraw()}};
+
+// ---------- publish: one commit with the new photos and the catalogue ----------
+$('publish').onclick=function(){
+  var bad=[];GROUPS.forEach(function(g){cat[g[0]].forEach(function(sg){if(!sg.seg.trim())bad.push(g[1])})});
+  if(bad.length){toast('Every collection needs a name ('+bad.join(', ')+').',true);return}
+  var btn=this;btn.disabled=true;btn.textContent='Publishing…';
+  var used={};GROUPS.forEach(function(g){cat[g[0]].forEach(function(sg){sg.items.forEach(function(it){it.imgs.forEach(function(p){if(pending[p])used[p]=1})})})});
+  var head,newSha,json=JSON.stringify(cat,null,2)+'\n';
+  api('/repos/'+REPO+'/git/ref/heads/'+BRANCH).then(function(r){head=r.object.sha;
+    return api('/repos/'+REPO+'/contents/'+FILE+'?ref='+head)}).then(function(r){
+    if(r.sha!==fileSha)throw new Error('Someone else published changes since you opened this page. Copy down your changes, reload the page and make them again.');
+    return Promise.all(Object.keys(used).map(function(p){
+      return pending[p].arrayBuffer().then(function(buf){return api('/repos/'+REPO+'/git/blobs',{method:'POST',body:{content:b64(new Uint8Array(buf)),encoding:'base64'}})})
+        .then(function(b){return {path:p,mode:'100644',type:'blob',sha:b.sha}})}))
+  }).then(function(tree){
+    return api('/repos/'+REPO+'/git/blobs',{method:'POST',body:{content:json,encoding:'utf-8'}}).then(function(b){
+      newSha=b.sha;tree.push({path:FILE,mode:'100644',type:'blob',sha:b.sha});
+      return api('/repos/'+REPO+'/git/commits/'+head)}).then(function(c){
+      return api('/repos/'+REPO+'/git/trees',{method:'POST',body:{base_tree:c.tree.sha,tree:tree}})})
+  }).then(function(t){return api('/repos/'+REPO+'/git/commits',{method:'POST',body:{message:'Update catalogue from the admin page',tree:t.sha,parents:[head]}})
+  }).then(function(c){return api('/repos/'+REPO+'/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:c.sha}})
+  }).then(function(){fileSha=newSha;Object.keys(used).forEach(function(p){delete pending[p]});setDirty(false);toast('Published. The website shows it in about a minute.')
+  }).catch(function(e){if(e.message!=='401')toast('Not published: '+e.message,true)
+  }).then(function(){btn.textContent='Publish';btn.disabled=!dirty});
+};
+addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+if(token)start();else $('login').hidden=false;
+})();
+</script>
 </body>
 </html>

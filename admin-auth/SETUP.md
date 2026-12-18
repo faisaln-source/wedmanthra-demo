@@ -34,7 +34,7 @@ Click **Deploy** (or **Save and deploy**).
 
 ## 4. Point the admin panel at the Worker
 
-In `admin/config.yml`, replace `https://REPLACE-WITH-YOUR-WORKER.workers.dev` with your Worker address, then commit and push.
+In `admin/index.html`, set `AUTH` to your Worker address (already done for `wedmanthra-auth.makewisedigitalsolution.workers.dev`).
 
 ## 5. Add the admins
 
@@ -43,12 +43,13 @@ Only people added here (and you) can save changes. Anyone else who opens `/admin
 
 ## Using it
 
-- Open the admin panel, click **Login with GitHub**, then **Shop catalogue** > **Collections and outfits**.
-- Under Groom, Bride, Friends, Wedding cars or Ornaments: **Add collection**, then **Add outfit** inside it, and upload photos.
-- Click **Publish**. The live site updates in about a minute; uploaded photos are shrunk automatically a minute or two later.
+- Open the admin panel and click **Log in with GitHub**.
+- Pick a group (Groom, Bride, Friends, Wedding cars, Ornaments). Click **New collection**, or a collection to edit it.
+- Inside a collection, click **Add outfit**, give it a name, add photos (phone photos are shrunk automatically), then **Done**.
+- Reorder collections, outfits and photos with the arrow buttons, or by dragging on a computer. The first photo is the cover.
+- Click **Publish**. Everything is saved in one go, and the live site updates in about a minute.
 
 ## When you move to your own domain
 
 - `SITE_ORIGIN` in the Worker becomes your domain, for example `https://www.wedmanthra.com`.
 - In the GitHub OAuth App, change the Homepage URL to the new domain (the callback URL stays the same).
-- In `admin/config.yml`, change `site_url` and `display_url`.
