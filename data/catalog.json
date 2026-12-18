@@ -182,7 +182,7 @@
           "name": "Antique ruby",
           "sub": "Necklace and earrings",
           "imgs": [
-            "sprite:0,0"
+            "images/uploads/antique-ruby-mxsw6cbj0.jpg"
           ]
         },
         {
@@ -204,6 +204,13 @@
           "sub": "Necklace, earrings, maang tikka",
           "imgs": [
             "sprite:1,1"
+          ]
+        },
+        {
+          "name": "test",
+          "sub": "",
+          "imgs": [
+            "images/uploads/test-mxsw6m1f0.jpg"
           ]
         }
       ]
