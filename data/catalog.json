@@ -179,13 +179,6 @@
       "desc": "Complete sets, so every piece matches.",
       "items": [
         {
-          "name": "Antique ruby",
-          "sub": "Necklace and earrings",
-          "imgs": [
-            "images/uploads/antique-ruby-mxsw6cbj0.jpg"
-          ]
-        },
-        {
           "name": "Antique blush",
           "sub": "Necklace and earrings",
           "imgs": [
@@ -231,19 +224,6 @@
           "sub": "Necklace and maang tikka",
           "imgs": [
             "sprite:1,2"
-          ]
-        }
-      ]
-    },
-    {
-      "seg": "demo",
-      "desc": "",
-      "items": [
-        {
-          "name": "demo ornament",
-          "sub": "",
-          "imgs": [
-            "images/uploads/photo-mxsw8ydn0.jpg"
           ]
         }
       ]
