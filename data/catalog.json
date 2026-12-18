@@ -234,6 +234,19 @@
           ]
         }
       ]
+    },
+    {
+      "seg": "demo",
+      "desc": "",
+      "items": [
+        {
+          "name": "demo ornament",
+          "sub": "",
+          "imgs": [
+            "images/uploads/photo-mxsw8ydn0.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
