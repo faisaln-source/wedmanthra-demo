@@ -478,9 +478,9 @@ document.getElementById('y').textContent=new Date().getFullYear();
 // today's row and open/closed status, in India time
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
 document.querySelectorAll('#hours li')[(now.getDay()+6)%7].className='today';
-var m=now.getHours()*60+now.getMinutes(),open=m>=660&&m<1290;
-document.getElementById('tbOpen').textContent=open?'Open now, until 9:30 PM':'Closed now, opens 11 AM';
-document.getElementById('status').textContent=open?'Open now, closes 9:30 PM':'Closed now, opens 11 AM';document.getElementById('vsStatus').classList.toggle('closed',!open);
+var m=now.getHours()*60+now.getMinutes(),isOpen=m>=660&&m<1290;
+document.getElementById('tbOpen').textContent=isOpen?'Open now, until 9:30 PM':'Closed now, opens 11 AM';
+document.getElementById('status').textContent=isOpen?'Open now, closes 9:30 PM':'Closed now, opens 11 AM';document.getElementById('vsStatus').classList.toggle('closed',!isOpen);
 // reveal sections once as they scroll in
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
