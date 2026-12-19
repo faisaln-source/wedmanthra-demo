@@ -379,7 +379,7 @@
 <script>
 // admin entry: 7 taps on the logo within 3 seconds opens the admin panel (it still needs a GitHub login)
 (function(){var n=0,t=0;document.querySelector('.nx-logo').addEventListener('click',function(){
-  var now=Date.now();n=now-t<3000?n+1:1;if(n===1)t=now;if(n>=7){n=0;location.href='admin/'}})})();
+  var now=Date.now();n=now-t<3000?n+1:1;if(n===1)t=now;if(n>=7){n=0;localStorage.setItem('wm-admin','1');location.href='admin/'}})})();
 </script>
 <script>
 // TODO: put the shop's WhatsApp number here, country code first, digits only, e.g. '919876543210'

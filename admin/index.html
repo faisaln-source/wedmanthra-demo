@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// Keeps visitors out of sight of this page: only devices that did the 7 logo taps see it.
+// This is not the lock. GitHub decides who can save.
+if(!localStorage.getItem('wm-admin')&&!sessionStorage.getItem('gh_token'))location.replace('../');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Shop admin | Wedmanthra</title>

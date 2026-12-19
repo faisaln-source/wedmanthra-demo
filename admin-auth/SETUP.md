@@ -1,6 +1,6 @@
 # Admin panel setup (one time, about 15 minutes)
 
-The admin panel is at `/admin` on the site. You can also open it by tapping the logo 7 times within 3 seconds.
+Open the admin panel by tapping the logo 7 times within 3 seconds. After that, `/admin` also opens directly on that device (so it can be bookmarked). On any other device `/admin` goes to the homepage.
 Before anyone can log in, the GitHub login helper needs to be set up once. Everything below is free.
 
 ## 1. Create the Cloudflare Worker
